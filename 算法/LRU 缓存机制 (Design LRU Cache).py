@@ -1,16 +1,26 @@
-from collections import OrderedDict
+class LRUCache:
+    # 初始化缓存容量
+    def __init__(self, capacity):
+        self.cap = capacity   # 最大容量
+        self.cache = {}       # 字典存放键值对
 
-class LRUCache(OrderedDict):
-    def __init__(self, capacity: int):
-        self.capacity = capacity
+    # 获取元素
+    def get(self, key):
+        # 不存在返回-1
+        if key not in self.cache:
+            return -1
+        # 先删除再重新插入，放到末尾标记为最近使用
+        val = self.cache.pop(key)
+        self.cache[key] = val
+        return val
 
-    def get(self, key: int) -> int:
-        if key not in self: return -1
-        self.move_to_end(key) # 最近访问的移到最后
-        return self[key]
-
-    def put(self, key: int, value: int) -> None:
-        if key in self: self.move_to_end(key)
-        self[key] = value
-        if len(self) > self.capacity:
-            self.popitem(last=False) # 弹出最左侧（最早）的
+    # 插入/更新元素
+    def put(self, key, value):
+        # 已存在先删除
+        if key in self.cache:
+            self.cache.pop(key)
+        # 超过容量，删除最久未使用（字典第一个key）
+        elif len(self.cache) >= self.cap:
+            self.cache.pop(next(iter(self.cache.keys())))
+        # 新增键值对
+        self.cache[key] = value
