@@ -15,7 +15,6 @@ def count_occurrences(nums, target):
                 else:
                     left = mid + 1  # 继续向右找
         return res
-
     left_idx = find_bound(True)
     if left_idx == -1:
         return 0
